@@ -1,13 +1,19 @@
 # app.py
 import os
-from flask import Flask 
-	app = Flask(__name__)
+from flask import Flask, render_template
 
-@app.route("/") def main():
-	return "Welcome!"
+app = Flask(__name__)
 
-@app.route('/how are you') def hello():
-    return 'I am good, how about you?'
 
-if __name__ == "__main__": 
-	app.run()
+@app.route("/")
+def main():
+    return render_template("index.html")
+
+
+@app.route("/how are you")
+def hello():
+    return "I am good, how about you?"
+
+
+if __name__ == "__main__":
+    app.run()
