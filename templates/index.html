@@ -1,0 +1,1414 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CV de Nicolas WACGNERE — Administrateur Systèmes & Infrastructure">
+  <title>Nicolas WACGNERE — CV</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100;200;300&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<style>
+/* ============================================================
+   LIQUID GLASS CV — Nicolas WACGNERE  v6
+   Anthracite dark · Fresh light · Full glass morphism
+   ============================================================ */
+
+:root {
+  /* Light mode — surfaces claires */
+  --bg: #f7f4ee;
+  --text: #18181b;
+  --muted: #52525b;
+  --border: rgba(255,255,255,0.72);
+  --accent: #2287F5;
+  --accent-label: #2287F5;
+
+  --glass-bg:       rgba(250,247,241,0.72);
+  --glass-bg-heavy: rgba(252,249,244,0.84);
+  --glass-border:   rgba(232,223,211,0.85);
+  --glass-shadow:   0 8px 32px rgba(0,20,60,0.10), 0 1.5px 4px rgba(0,0,0,0.06), inset 0 1px 0 rgba(255,255,255,0.90);
+  --glass-shadow-hover: 0 20px 56px rgba(0,20,60,0.14), 0 4px 12px rgba(0,0,0,0.08), inset 0 1.5px 0 rgba(255,255,255,0.98);
+  --glass-blur: blur(28px) saturate(1.8) brightness(1.02);
+
+  --surface: rgba(248,244,237,0.82);
+  --surface-2: rgba(241,235,226,0.92);
+  --text-muted: var(--muted);
+  --text-faint: #a1a1aa;
+  --accent-dim: rgba(34,135,245,0.08);
+  --accent-border: rgba(34,135,245,0.32);
+  --green: #34C759;
+  --green-dim: rgba(52,199,89,0.12);
+  --orange: #FF9F0A;
+  --radius: 16px;
+  --font-name: "Outfit", -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+  --font-body: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Helvetica Neue", Arial, sans-serif;
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Helvetica Neue", Arial, sans-serif;
+}
+
+/* DARK = pur anthracite, zéro teinte bleue */
+[data-theme="dark"] {
+  --bg: #1c1c1e;
+  --text: #f2f2f7;
+  --muted: #98989f;
+  --border: rgba(255,255,255,0.07);
+  --accent: #82B8FF;
+  --accent-label: #82B8FF;
+
+  --glass-bg:       rgba(44,44,46,0.72);
+  --glass-bg-heavy: rgba(58,58,60,0.82);
+  --glass-border:   rgba(255,255,255,0.10);
+  --glass-shadow:   0 8px 40px rgba(0,0,0,0.48), 0 1.5px 4px rgba(0,0,0,0.30), inset 0 1px 0 rgba(255,255,255,0.06);
+  --glass-shadow-hover: 0 22px 60px rgba(0,0,0,0.62), 0 3px 12px rgba(0,0,0,0.40), inset 0 1px 0 rgba(255,255,255,0.10);
+  --glass-blur: blur(28px) saturate(1.4) brightness(1.06);
+
+  --surface: rgba(44,44,46,0.80);
+  --surface-2: rgba(58,58,62,0.88);
+  --text-muted: var(--muted);
+  --text-faint: #636366;
+  --accent-dim: rgba(130,184,255,0.12);
+  --accent-border: rgba(130,184,255,0.28);
+  --green: #4ade80;
+  --green-dim: rgba(74,222,128,0.10);
+  --orange: #fbbf24;
+}
+
+/* ============================================================ RESET */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased;}
+
+body{
+  font-family:var(--font-body);
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.65;
+  font-size:clamp(1rem,0.975rem + 0.2vw,1.175rem);
+  font-weight:300;
+  letter-spacing:-0.01em;
+  min-height:100vh;
+  transition:background 0.4s ease, color 0.35s ease;
+  position:relative;
+  overflow-x:hidden;
+}
+
+/* ============================================================ ANIMATED BACKGROUND */
+body::before{
+  content:""; position:fixed; inset:0; z-index:0; pointer-events:none;
+  background:
+    linear-gradient(135deg, transparent 0%, rgba(255,255,255,0.00) 35%, rgba(255,255,255,0.04) 45%, rgba(255,255,255,0.08) 50%, rgba(255,255,255,0.04) 55%, rgba(255,255,255,0.00) 65%, transparent 100%),
+    radial-gradient(ellipse 80% 60% at 15% 0%,  rgba(245,238,228,0.58) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 50% at 85% 95%, rgba(222,214,201,0.26) 0%, transparent 55%),
+    radial-gradient(ellipse 50% 40% at 50% 55%, rgba(236,229,219,0.22) 0%, transparent 50%),
+    radial-gradient(ellipse 35% 30% at 78% 15%, rgba(242,236,227,0.26) 0%, transparent 45%);
+  animation: bgDrift 26s ease-in-out infinite alternate;
+}
+[data-theme="dark"] body::before{
+  background:
+    linear-gradient(135deg, transparent 0%, rgba(255,255,255,0.000) 30%, rgba(255,255,255,0.020) 42%, rgba(255,255,255,0.040) 50%, rgba(255,255,255,0.020) 58%, rgba(255,255,255,0.000) 70%, transparent 100%),
+    radial-gradient(ellipse 70% 55% at 10% 5%,  rgba(28,28,30,0.95) 0%, transparent 55%),
+    radial-gradient(ellipse 55% 45% at 88% 90%, rgba(18,18,20,0.90) 0%, transparent 50%),
+    radial-gradient(ellipse 45% 38% at 50% 50%, rgba(10,10,12,0.60) 0%, transparent 48%),
+    radial-gradient(ellipse 35% 30% at 72% 18%, rgba(28,28,30,0.70) 0%, transparent 42%);
+}
+
+/* Shimmer diagonal animé — reflet qui glisse sur le verre */
+body::after{
+  content:"";
+  position:fixed; inset:0; z-index:0; pointer-events:none;
+  background:
+    linear-gradient(115deg,
+      transparent 0%,
+      transparent 35%,
+      rgba(255,255,255,0.035) 48%,
+      rgba(255,255,255,0.065) 50%,
+      rgba(255,255,255,0.035) 52%,
+      transparent 65%,
+      transparent 100%
+    );
+  background-size:200% 200%;
+  animation: shimmerSlide 8s ease-in-out infinite alternate;
+  opacity:1;
+}
+[data-theme="dark"] body::after{
+  background:
+    linear-gradient(115deg,
+      transparent 0%,
+      transparent 35%,
+      rgba(255,255,255,0.015) 48%,
+      rgba(255,255,255,0.030) 50%,
+      rgba(255,255,255,0.015) 52%,
+      transparent 65%,
+      transparent 100%
+    );
+  background-size:200% 200%;
+  animation: shimmerSlide 8s ease-in-out infinite alternate;
+}
+@keyframes shimmerSlide{
+  0%   { background-position: 0% 0%; }
+  100% { background-position: 100% 100%; }
+}
+
+.page{max-width:900px;margin:0 auto;padding:clamp(1.5rem,5vw,3rem) clamp(1rem,4vw,2rem);position:relative;z-index:1;}
+h1,h2,h3,.name,.exp-title,.edu-degree{font-family:var(--font-display);font-weight:600;letter-spacing:-0.03em;}
+a{color:#2287F5;text-decoration:none;} a:hover{text-decoration:underline;}
+
+/* ============================================================ SCROLL REVEAL */
+.reveal{
+  opacity:0;
+  transform:translateY(22px);
+  transition:opacity 0.55s cubic-bezier(0.16,1,0.3,1), transform 0.55s cubic-bezier(0.16,1,0.3,1);
+}
+.reveal.visible{opacity:1;transform:translateY(0);}
+.reveal-delay-1{transition-delay:0.08s;}
+.reveal-delay-2{transition-delay:0.16s;}
+.reveal-delay-3{transition-delay:0.24s;}
+.reveal-delay-4{transition-delay:0.32s;}
+
+/* ============================================================ GLASS BASE */
+.header,.exp-item,.edu-item,.cert-item,.skills-table,.skill-glass-row{
+  background:var(--glass-bg);
+  backdrop-filter:var(--glass-blur);
+  -webkit-backdrop-filter:var(--glass-blur);
+  border:1px solid var(--glass-border);
+  box-shadow:var(--glass-shadow);
+}
+
+/* ============================================================ HEADER */
+.header{
+  display:grid; grid-template-columns:1fr auto; gap:2rem; align-items:start;
+  padding:2rem 2.2rem; margin-bottom:2.5rem;
+  border-radius:22px; position:relative; overflow:hidden;
+  transition:box-shadow 0.3s ease;
+}
+.header::before{content:"";position:absolute;top:0;left:0;right:0;height:1.5px;background:linear-gradient(90deg,transparent 0%,rgba(255,255,255,0.75) 30%,rgba(255,255,255,1) 55%,rgba(255,255,255,0.75) 75%,transparent 100%);pointer-events:none;z-index:2;}
+.header::after{content:"";position:absolute;bottom:-40px;left:-40px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(130,184,255,0.13) 0%,transparent 70%);pointer-events:none;}
+@media(max-width:600px){.header{grid-template-columns:1fr;padding:1.4rem;border-radius:18px;}}
+
+.name{
+  font-family: var(--font-name);
+  font-size:clamp(2.2rem,1.8rem + 2vw,3.2rem);
+  font-weight:200;
+  letter-spacing:-0.02em;
+  line-height:1.02;
+  margin-bottom:0.5rem;
+  background: linear-gradient(135deg, var(--text) 0%, var(--muted) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color:var(--text);
+}
+[data-theme="dark"] .name{
+  background: linear-gradient(135deg, #f5f5f7 0%, #86868b 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.title{font-family:var(--font-mono);font-size:0.85rem;color:var(--accent-label);margin-bottom:1rem;}
+
+.contact{display:flex;flex-wrap:wrap;align-items:center;gap:0.55rem 0.8rem;width:100%;font-size:0.8rem;color:var(--muted);}
+.contact a{color:var(--muted);} .contact a:hover{color:var(--accent);}
+.contact-item{display:inline-flex;align-items:center;gap:0.35rem;white-space:nowrap;}
+.contact-item+.contact-item{display:inline-flex;align-items:center;gap:0.35rem;white-space:nowrap;}
+.contact-item+.contact-item::before{content:none;}
+.header-actions{display:flex;flex-direction:column;gap:0.5rem;align-items:flex-end;justify-content:flex-start;align-self:start;}.header-actions .theme-toggle,.header-actions .pdf-btn,.header-actions .status-btn{width:160px;}
+
+/* ============================================================ BUTTONS */
+button{
+  background:rgba(255,255,255,0.18);
+  backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
+  border:1px solid rgba(255,255,255,0.45);
+  padding:6px 14px; border-radius:10px; font-size:12px; cursor:pointer; color:var(--text);
+  transition:all 0.22s ease;
+  box-shadow:0 2px 8px rgba(0,0,0,0.07), inset 0 1px 0 rgba(255,255,255,0.55);
+}
+button:hover{border-color:#2287F5;color:#2287F5;background:rgba(59,130,246,0.10);box-shadow:0 4px 16px rgba(59,130,246,0.18);}
+[data-theme="dark"] button{background:rgba(255,255,255,0.06);border-color:rgba(255,255,255,0.10);box-shadow:0 2px 8px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.07);}
+[data-theme="dark"] button:hover{background:rgba(130,184,255,0.14);border-color:rgba(130,184,255,0.45);box-shadow:0 4px 18px rgba(130,184,255,0.22);}
+.theme-toggle,.pdf-btn{font-family:var(--font-mono);font-size:0.75rem;border-radius:var(--radius);padding:0.4rem 0.82rem;height:42px;min-height:42px;min-width:160px;display:inline-flex;align-items:center;justify-content:center;gap:0.45rem;line-height:1;box-sizing:border-box;white-space:nowrap;}.theme-toggle{color:var(--muted);}
+.pdf-btn{background:rgba(59,130,246,0.10);border:1px solid rgba(59,130,246,0.32);cursor:pointer;color:var(--accent);transition:all 180ms ease;}
+.pdf-btn:hover{background:var(--accent);color:#fff;border-color:var(--accent);box-shadow:0 4px 18px rgba(59,130,246,0.38);}
+
+/* ============================================================ SECTION LABELS */
+.section{margin-bottom:3.2rem;}
+.section-label{
+  font-family:var(--font-mono); font-size:0.72rem; font-weight:500;
+  letter-spacing:0.22em; text-transform:uppercase;
+  color: var(--muted); margin-bottom:1.1rem;
+  display:flex; align-items:center; gap:0.6rem;
+}
+.section-label::after{ content:""; flex:1; height:1px; background:#c0c0c5; margin-left:0.75rem; }
+[data-theme="dark"] .section-label::after{ content:""; flex:1; height:1px; background:#c0c0c5; margin-left:0.75rem; }
+
+/* ============================================================ SUMMARY */
+.summary{
+  font-size:1.15rem;
+  line-height:1.9;
+  max-width:800px;
+  color:var(--text-muted);
+}
+
+/* ============================================================ SKILLS TABLE */
+.skills-table{
+  width:100%; border-collapse:separate; border-spacing:0;
+  font-size:0.92rem; border-radius:var(--radius); overflow:hidden;
+  position:relative;
+}
+.skills-table::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.65),transparent);z-index:1;pointer-events:none;}
+.skills-table thead tr{background:rgba(34,135,245,0.06);font-family:var(--font-mono);font-size:0.82rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--accent-label);}
+[data-theme="dark"] .skills-table thead tr{background:rgba(147,197,253,0.06);}
+.skills-table th{padding:0.7rem 1rem;text-align:left;font-weight:500;border-bottom:1px solid var(--glass-border);}
+.skills-table th:first-child{width:175px;} .skills-table th:last-child{width:140px;}
+.skills-table tbody tr{border-bottom:1px solid var(--glass-border);transition:background 180ms ease;}
+.skills-table tbody tr:last-child{border-bottom:none;}
+.skills-table tbody tr:hover{background:rgba(34,135,245,0.07);}
+[data-theme="dark"] .skills-table tbody tr:hover{background:rgba(147,197,253,0.05);}
+.skills-table td{padding:0.65rem 1rem;vertical-align:middle;}
+.skills-table td.domain{font-weight:600;font-size:0.8rem;color:var(--muted) !important;white-space:nowrap;}
+
+/* ============================================================ TAGS — LIGHT fresh & flashy */
+.tag{
+  font-family:var(--font-mono); font-size:0.7rem;
+  background:var(--accent-dim); color:var(--accent);
+  border:1px solid var(--accent-border);
+  border-radius:999px; padding:0.22rem 0.65rem;
+  display:inline-block; margin:0.15rem 0.2rem 0.15rem 0;
+  letter-spacing:0; font-weight:500;
+  transition:transform 0.18s ease, box-shadow 0.18s ease;
+}
+.tag:hover{transform:translateY(-1px);box-shadow:0 3px 10px rgba(0,0,0,0.12);}
+.tag.green{background:var(--green-dim);color:var(--green);border-color:rgba(74,222,128,0.30);}
+.tag.orange{background:rgba(251,146,60,0.10);color:var(--orange);border-color:rgba(251,146,60,0.30);}
+
+/* LIGHT MODE — tags hyper lisibles fresh/flashy */
+:root .tag[style*="38bdf8"]{color:#2287F5!important;background:rgba(34,135,245,0.10)!important;border-color:rgba(34,135,245,0.32)!important;}
+:root .tag[style*="34d399"]{color:#1B874B!important;background:rgba(52,199,89,0.12)!important;border-color:rgba(52,199,89,0.40)!important;}
+:root .tag[style*="a3e635"]{color:#2D7A1F!important;background:rgba(87,188,45,0.12)!important;border-color:rgba(87,188,45,0.40)!important;}
+:root .tag[style*="facc15"]{color:#B06800!important;background:rgba(255,159,10,0.12)!important;border-color:rgba(255,159,10,0.40)!important;}
+:root .tag[style*="fb923c"]{color:#C24700!important;background:rgba(255,107,0,0.10)!important;border-color:rgba(255,107,0,0.38)!important;}
+:root .tag[style*="f472b6"]{color:#C4004A!important;background:rgba(255,45,85,0.10)!important;border-color:rgba(255,45,85,0.35)!important;}
+:root .tag[style*="c084fc"]{color:#8B22C7!important;background:rgba(175,82,222,0.10)!important;border-color:rgba(175,82,222,0.35)!important;}
+:root .tag[style*="818cf8"]{color:#3634A3!important;background:rgba(94,92,230,0.10)!important;border-color:rgba(94,92,230,0.35)!important;}
+:root .tag[style*="fb7185"]{color:#C0001E!important;background:rgba(255,59,48,0.10)!important;border-color:rgba(255,59,48,0.35)!important;}
+/* Barres light */
+:root .bar-fill[style*="38bdf8"]{background:#2287F5!important;}
+:root .bar-fill[style*="34d399"]{background:#34C759!important;}
+:root .bar-fill[style*="a3e635"]{background:#57BC2D!important;}
+:root .bar-fill[style*="facc15"]{background:#FF9F0A!important;}
+:root .bar-fill[style*="fb923c"]{background:#FF6B00!important;}
+:root .bar-fill[style*="f472b6"]{background:#FF2D55!important;}
+:root .bar-fill[style*="c084fc"]{background:#AF52DE!important;}
+:root .bar-fill[style*="818cf8"]{background:#5E5CE6!important;}
+:root .bar-fill[style*="fb7185"]{background:#FF3B30!important;}
+:root .bar-label[style*="38bdf8"]{color:#2287F5!important;}
+:root .bar-label[style*="34d399"]{color:#34C759!important;}
+:root .bar-label[style*="a3e635"]{color:#57BC2D!important;}
+:root .bar-label[style*="facc15"]{color:#FF9F0A!important;}
+:root .bar-label[style*="fb923c"]{color:#FF6B00!important;}
+:root .bar-label[style*="f472b6"]{color:#FF2D55!important;}
+:root .bar-label[style*="c084fc"]{color:#AF52DE!important;}
+:root .bar-label[style*="818cf8"]{color:#5E5CE6!important;}
+:root .bar-label[style*="fb7185"]{color:#FF3B30!important;}
+
+/* DARK MODE — tags vivants sur anthracite */
+[data-theme="dark"] .tag[style*="38bdf8"]{color:#82B8FF!important;background:rgba(56,189,248,0.14)!important;border-color:rgba(56,189,248,0.28)!important;}
+[data-theme="dark"] .tag[style*="34d399"]{color:#34d399!important;background:rgba(52,211,153,0.14)!important;border-color:rgba(52,211,153,0.28)!important;}
+[data-theme="dark"] .tag[style*="a3e635"]{color:#a3e635!important;background:rgba(163,230,53,0.14)!important;border-color:rgba(163,230,53,0.28)!important;}
+[data-theme="dark"] .tag[style*="facc15"]{color:#facc15!important;background:rgba(250,204,21,0.14)!important;border-color:rgba(250,204,21,0.28)!important;}
+[data-theme="dark"] .tag[style*="fb923c"]{color:#fb923c!important;background:rgba(251,146,60,0.14)!important;border-color:rgba(251,146,60,0.28)!important;}
+[data-theme="dark"] .tag[style*="f472b6"]{color:#f472b6!important;background:rgba(244,114,182,0.14)!important;border-color:rgba(244,114,182,0.28)!important;}
+[data-theme="dark"] .tag[style*="c084fc"]{color:#c084fc!important;background:rgba(192,132,252,0.14)!important;border-color:rgba(192,132,252,0.28)!important;}
+[data-theme="dark"] .tag[style*="818cf8"]{color:#818cf8!important;background:rgba(129,140,248,0.14)!important;border-color:rgba(129,140,248,0.28)!important;}
+[data-theme="dark"] .tag[style*="fb7185"]{color:#fb7185!important;background:rgba(251,113,133,0.14)!important;border-color:rgba(251,113,133,0.28)!important;}
+[data-theme="dark"] .bar-fill[style*="38bdf8"]{background:#82B8FF!important;}
+[data-theme="dark"] .bar-fill[style*="34d399"]{background:#34d399!important;}
+[data-theme="dark"] .bar-fill[style*="a3e635"]{background:#a3e635!important;}
+[data-theme="dark"] .bar-fill[style*="facc15"]{background:#facc15!important;}
+[data-theme="dark"] .bar-fill[style*="fb923c"]{background:#fb923c!important;}
+[data-theme="dark"] .bar-fill[style*="f472b6"]{background:#f472b6!important;}
+[data-theme="dark"] .bar-fill[style*="c084fc"]{background:#c084fc!important;}
+[data-theme="dark"] .bar-fill[style*="818cf8"]{background:#818cf8!important;}
+[data-theme="dark"] .bar-fill[style*="fb7185"]{background:#fb7185!important;}
+[data-theme="dark"] .bar-label[style*="38bdf8"]{color:#82B8FF!important;}
+[data-theme="dark"] .bar-label[style*="34d399"]{color:#34d399!important;}
+[data-theme="dark"] .bar-label[style*="a3e635"]{color:#a3e635!important;}
+[data-theme="dark"] .bar-label[style*="facc15"]{color:#facc15!important;}
+[data-theme="dark"] .bar-label[style*="fb923c"]{color:#fb923c!important;}
+[data-theme="dark"] .bar-label[style*="f472b6"]{color:#f472b6!important;}
+[data-theme="dark"] .bar-label[style*="c084fc"]{color:#c084fc!important;}
+[data-theme="dark"] .bar-label[style*="818cf8"]{color:#818cf8!important;}
+[data-theme="dark"] .bar-label[style*="fb7185"]{color:#fb7185!important;}
+
+.skills-table{
+  border:none;
+  display:grid;
+  gap:1rem;
+}
+
+.skills-table thead{
+  display:none;
+}
+
+.skills-table tbody{
+  display:grid;
+  gap:1rem;
+}
+
+.skills-table tr{
+  display:block;
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:1rem 1.2rem;
+  transition:all 180ms ease;
+}
+
+.skills-table tr:hover{
+  border-color:rgba(10,132,255,0.4);
+  transform:translateY(-2px);
+}
+
+.skills-table td{
+  display:block;
+  padding:0;
+}
+
+.skills-table td.domain{
+  font-size:0.75rem;
+  text-transform:uppercase;
+  letter-spacing:0.12em;
+  color:var(--accent);
+  margin-bottom:0.4rem;
+}
+
+.tag{
+  font-size:0.75rem;
+  padding:0.25rem 0.6rem;
+  border-radius:999px;
+  background:var(--accent-soft);
+  color:var(--accent);
+  border:1px solid rgba(10,132,255,0.2);
+}
+
+.bar-wrap{
+  height:4px;
+  background:rgba(255,255,255,0.08);
+  border-radius:999px;
+  margin-top:0.5rem;
+}
+
+.bar-fill{
+  background:var(--accent);
+  width:0%;
+  min-width:8px;
+  transform:none !important;
+  transition:width 0.9s cubic-bezier(0.16,1,0.3,1), background 0.25s ease;
+  will-change:width;
+}
+
+/* ============================================================ SKILL BARS */
+.bar-cell{min-width:130px;}
+.bar-label{font-family:var(--font-mono);font-size:0.65rem;color:var(--text-faint);margin-bottom:4px;display:block;}
+.bar-wrap{width:100%;background:rgba(0,0,0,0.08);border-radius:99px;height:6px;overflow:hidden;box-shadow:inset 0 1px 3px rgba(0,0,0,0.10);}
+[data-theme="dark"] .bar-wrap{background:rgba(255,255,255,0.06);box-shadow:inset 0 1px 3px rgba(0,0,0,0.35);}
+.bar-fill{height:100%;border-radius:99px;background:var(--accent);transform-origin:left;transform:scaleX(0);transition:transform 0.9s cubic-bezier(0.16,1,0.3,1);}
+@media(max-width:640px){
+  .bar-cell{display:none;}
+  .exp-item, .edu-item, .cert-item {
+    backdrop-filter: var(--glass-blur) !important;
+    -webkit-backdrop-filter: var(--glass-blur) !important;
+  }
+}
+
+/* ============================================================ EXPERIENCE CARDS */
+.exp-list{display:flex;flex-direction:column;gap:1.2rem;}
+.exp-item{
+  border-radius:var(--radius);
+
+  padding:1.5rem 1.7rem;
+  position:relative; overflow:hidden;
+  transition:transform 0.28s cubic-bezier(0.16,1,0.3,1), box-shadow 0.28s ease;
+}
+/* Shimmer top */
+.exp-item::before{content:"";position:absolute;top:0;left:0;right:0;height:1.5px;background:linear-gradient(90deg,transparent 0%,rgba(255,255,255,0.80) 30%,rgba(255,255,255,1) 55%,rgba(255,255,255,0.80) 75%,transparent 100%);pointer-events:none;z-index:2;}
+
+.exp-item:hover{transform:translateY(-5px);box-shadow:var(--glass-shadow-hover);}
+.exp-item:hover::after{opacity:1.5;}
+.exp-item[data-critical="true"]{border-left:3px solid var(--green);}
+.exp-header{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;margin-bottom:0.5rem;flex-wrap:wrap;}
+.exp-title{font-weight:600;font-size:1rem;}
+.exp-period{
+  font-family:var(--font-mono);
+  font-size:0.75rem;
+  font-weight:500;
+  color:var(--accent-label);
+  white-space:nowrap;
+  padding:0.52rem 0.95rem;
+  min-width:96px;
+  text-align:center;
+  background:rgba(34,135,245,0.09);
+  border:1px solid rgba(34,135,245,0.30);
+  border-radius:12px;
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,0.18);
+}
+[data-theme="dark"] .exp-period{background:rgba(147,197,253,0.08);border-color:rgba(147,197,253,0.22);box-shadow:inset 0 1px 0 rgba(255,255,255,0.08);}
+.exp-company{font-size:0.82rem;color:var(--muted);margin-bottom:0.75rem;}
+.exp-company span{color:var(--accent-label);font-weight:600;}
+.exp-tasks{list-style:none;display:flex;flex-direction:column;gap:0.3rem;}
+.exp-tasks li{
+  font-size:0.85rem;
+  color:var(--text-muted);
+}
+.exp-tasks li::before{content:"▸";position:absolute;left:0;color:var(--muted);font-size:0.7rem;top:0.1rem;}
+.exp-stack{display:flex;flex-wrap:wrap;gap:0.3rem;margin-top:0.85rem;}
+
+/* ============================================================ CERT ICONS — GLASS */
+.cert-icon{
+  width:36px;height:36px;border-radius:10px;
+  background:var(--glass-bg-heavy);
+  backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
+  border:1px solid var(--glass-border);
+  box-shadow:0 2px 8px rgba(0,0,0,0.12), inset 0 1px 0 rgba(255,255,255,0.5);
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;font-size:1rem;
+  transition:transform 0.2s ease, box-shadow 0.2s ease;
+}
+.cert-icon:hover{transform:scale(1.08) translateY(-1px);box-shadow:0 5px 16px rgba(0,0,0,0.18);}
+[data-theme="dark"] .cert-icon{box-shadow:0 2px 8px rgba(0,0,0,0.40), inset 0 1px 0 rgba(255,255,255,0.07);}
+
+/* ============================================================ GRID */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;}
+@media(max-width:640px){.two-col{grid-template-columns:1fr;}}
+
+/* ============================================================ EDU */
+.edu-list{display:flex;flex-direction:column;gap:0.75rem;}
+.edu-item{
+  display:grid;grid-template-columns:1fr auto;gap:0.5rem;
+  padding:0.9rem 1.2rem; border-radius:var(--radius);align-items:start;
+  position:relative;overflow:hidden;
+  transition:transform 0.22s ease, box-shadow 0.22s ease;
+}
+.edu-item::before{content:"";position:absolute;top:0;left:0;right:0;height:1.5px;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.85),transparent);pointer-events:none;z-index:2;}
+.edu-item:hover{transform:translateY(-3px);box-shadow:var(--glass-shadow-hover);}
+.edu-degree{font-weight:600;font-size:0.88rem;margin-bottom:0.15rem;}
+.edu-school{font-size:0.8rem;color:var(--muted);}
+.edu-year{
+  font-family:var(--font-mono);font-size:0.75rem;font-weight:500;
+  color:var(--accent-label);padding:0.2rem 0.6rem;
+  background:rgba(34,135,245,0.09);border:1px solid rgba(34,135,245,0.30);
+  border-radius:6px;white-space:nowrap;align-self:start;
+}
+[data-theme="dark"] .edu-year{background:rgba(147,197,253,0.08);border-color:rgba(147,197,253,0.22);}
+
+/* ============================================================ CERT */
+.cert-item{
+  border-radius:var(--radius); padding:0.9rem 1.2rem;
+  display:flex;gap:0.75rem;align-items:flex-start;margin-bottom:0.65rem;
+  position:relative;overflow:hidden;
+  transition:transform 0.22s ease, box-shadow 0.22s ease;
+}
+.cert-item::before{content:"";position:absolute;top:0;left:0;right:0;height:1.5px;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.85),transparent);pointer-events:none;z-index:2;}
+.cert-item:hover{transform:translateY(-3px);box-shadow:var(--glass-shadow-hover);}
+.cert-name{font-size:0.82rem;font-weight:600;margin-bottom:0.15rem;}
+.cert-issuer{font-size:0.75rem;color:var(--muted);}
+
+/* ============================================================ STATUS BAR */
+.statusbar{font-family:var(--font-mono);font-size:0.7rem;color:var(--text-faint);display:flex;gap:1.5rem;padding-top:2rem;border-top:1px solid rgba(34,135,245,0.18);margin-top:2.5rem;flex-wrap:wrap;}
+.statusbar span{display:flex;align-items:center;gap:0.35rem;}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--green);display:inline-block;box-shadow:0 0 6px var(--green);animation:dotPulse 2.5s ease-in-out infinite;}
+@keyframes dotPulse{0%,100%{box-shadow:0 0 4px var(--green);}50%{box-shadow:0 0 12px var(--green),0 0 24px rgba(74,222,128,0.30);}}
+
+/* ============================================================ SKILL HIGHLIGHT */
+@keyframes highlightRow{0%{background:rgba(34,135,245,0.18);}60%{background:rgba(34,135,245,0.07);}100%{background:transparent;}}
+.skill-highlight{animation:highlightRow 1.8s ease forwards;}
+tr.skill-highlight td{outline:none;}
+
+/* ============================================================ BACK TO TOP */
+#back-to-top{
+  position:fixed;bottom:1.5rem;right:1.5rem;width:46px;height:46px;border-radius:50%;
+  background:var(--glass-bg-heavy);
+  backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px);
+  color:var(--accent-label);
+  border:1px solid var(--glass-border);
+  cursor:pointer;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 4px 20px rgba(0,0,0,0.18), inset 0 1px 0 rgba(255,255,255,0.45);
+  opacity:0;transform:translateY(12px) scale(0.9);
+  transition:opacity 220ms ease,transform 220ms ease,box-shadow 220ms ease;
+  z-index:999;pointer-events:none;
+}
+#back-to-top.visible{opacity:1;transform:translateY(0) scale(1);pointer-events:auto;}
+#back-to-top:hover{transform:translateY(-3px) scale(1.08);box-shadow:0 8px 28px rgba(130,184,255,0.30), inset 0 1px 0 rgba(255,255,255,0.55);}
+#back-to-top:active{transform:translateY(0) scale(0.97);}
+#back-to-top svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;}
+
+/* ============================================================ MOBILE */
+@media(max-width:768px){
+  /* ── Layout ── */
+  .skills-table thead{display:none;}
+  .skills-table,.skills-table tbody,.skills-table tr,.skills-table td{display:block;width:100%;}
+  .skills-table td{padding:0.2rem 0;border:none;}
+  .skills-table td.domain{font-size:0.78rem;text-transform:uppercase;letter-spacing:0.06em;color:var(--muted) !important;margin-bottom:0.3rem;}
+  .bar-cell{display:none;}
+  .tag{font-size:0.7rem;padding:0.2rem 0.45rem;}
+  .header{grid-template-columns:1fr!important;border-radius:18px;}
+  .two-col{grid-template-columns:1fr!important;}
+  .page{padding:1rem 0.75rem;}
+  .exp-header{flex-direction:column;gap:0.25rem;}
+  .summary{font-size:1rem;}
+  .exp-title{font-size:0.95rem;}
+
+  /* ── Liquid glass mobile — cards ── */
+  .exp-item,
+  .edu-item,
+  .cert-item {
+    padding: 1.1rem 1rem;
+    border-radius: 18px;
+    background: var(--glass-bg) !important;
+    backdrop-filter: var(--glass-blur) !important;
+    -webkit-backdrop-filter: var(--glass-blur) !important;
+    border: 1px solid var(--glass-border) !important;
+    box-shadow: var(--glass-shadow) !important;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* shimmer top sur mobile */
+  .exp-item::before,
+  .edu-item::before,
+  .cert-item::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1.5px;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.85), transparent);
+    pointer-events: none;
+    z-index: 2;
+    opacity: 0.65;
+  }
+
+  /* header glass mobile */
+  .header {
+    background: var(--glass-bg-heavy) !important;
+    backdrop-filter: var(--glass-blur) !important;
+    -webkit-backdrop-filter: var(--glass-blur) !important;
+    border: 1px solid var(--glass-border) !important;
+    box-shadow: var(--glass-shadow) !important;
+  }
+
+  /* skills table rows glass mobile */
+  .skills-table tbody tr {
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius);
+    margin-bottom: 0.75rem;
+    padding: 0.7rem 0.9rem;
+    background: var(--glass-bg) !important;
+    backdrop-filter: blur(18px) saturate(1.6) !important;
+    -webkit-backdrop-filter: blur(18px) saturate(1.6) !important;
+    box-shadow: var(--glass-shadow) !important;
+    position: relative;
+  }
+
+  /* statusbar glass mobile */
+  .statusbar {
+    background: var(--glass-bg-heavy) !important;
+    backdrop-filter: blur(20px) saturate(1.8) !important;
+    -webkit-backdrop-filter: blur(20px) saturate(1.8) !important;
+    border-top: 1px solid var(--glass-border) !important;
+  }
+
+  /* buttons glass mobile */
+  button {
+    background: var(--glass-bg-heavy) !important;
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+    border: 1px solid var(--glass-border) !important;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.55) !important;
+  }
+
+  /* back-to-top glass mobile */
+  #back-to-top {
+    backdrop-filter: blur(20px) !important;
+    -webkit-backdrop-filter: blur(20px) !important;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.18), inset 0 1px 0 rgba(255,255,255,0.70) !important;
+  }
+
+  /* tags glass mobile */
+  .tag {
+    backdrop-filter: blur(8px) !important;
+    -webkit-backdrop-filter: blur(8px) !important;
+  }
+
+  /* ── Corrections viewport mobile — ajout v6.1 ── */
+  .name { font-size: clamp(1.6rem, 7vw, 2.6rem) !important; }
+  .header-actions {
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    flex-wrap: wrap !important;
+    gap: 0.4rem !important;
+    width: 100% !important;
+  }
+  .header-actions .theme-toggle,
+  .header-actions .pdf-btn,
+  .header-actions .status-btn {
+    width: auto !important;
+    min-width: unset !important;
+    flex: 1 1 auto !important;
+    font-size: 0.7rem !important;
+    padding: 0.35rem 0.6rem !important;
+    height: 36px !important;
+    min-height: 36px !important;
+  }
+  .contact { font-size: 0.75rem !important; gap: 0.35rem 0.55rem !important; }
+  .section-label { font-size: 0.65rem !important; }
+}
+
+/* ============================================================ PRINT */
+@media print {
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+    font-size: 10pt !important;
+    line-height: 1.5 !important;
+    margin: 0 !important;
+    letter-spacing: 0 !important;
+  }
+  .page { max-width: 100% !important; padding: 10mm 12mm !important; }
+  .header-actions, #back-to-top { display: none !important; }
+  .header {
+    background: #f8f9fb !important;
+    border: 1px solid #d0d4dc !important;
+    border-radius: 8px !important;
+    padding: 14px 18px !important;
+    backdrop-filter: none !important;
+    box-shadow: none !important;
+    break-inside: avoid !important;
+  }
+  .name {
+    background: none !important;
+    background-image: none !important;
+    -webkit-background-clip: border-box !important;
+    background-clip: border-box !important;
+    -webkit-text-fill-color: #111111 !important;
+    color: #111111 !important;
+    text-fill-color: #111111 !important;
+    opacity: 1 !important;
+    text-shadow: none !important;
+    font-size: 22pt !important;
+    font-weight: 600 !important;
+    letter-spacing: -0.01em !important;
+  }
+  .title { color: #2287F5 !important; font-family: monospace !important; }
+  .contact, .contact a { color: #444 !important; }
+  .section { margin-bottom: 14px !important; break-inside: avoid !important; }
+  .section-label {
+    font-size: 7pt !important;
+    letter-spacing: 0.15em !important;
+    color: #888 !important;
+    margin-bottom: 8px !important;
+    break-after: avoid !important;
+  }
+  .section-label::after { background: #c0c0c5 !important; }
+  .summary { font-size: 9pt !important; color: #333 !important; letter-spacing: 0 !important; }
+  .exp-item {
+    background: #ffffff !important;
+    border: 1px solid #dde0e8 !important;
+    border-radius: 6px !important;
+    padding: 8px 10px !important;
+    margin-bottom: 6px !important;
+    backdrop-filter: none !important;
+    box-shadow: none !important;
+    break-inside: avoid !important;
+  }
+  .exp-title { font-size: 9.5pt !important; color: #111 !important; letter-spacing: 0 !important; }
+  .exp-company { font-size: 8pt !important; color: #555 !important; }
+  .exp-period { font-size: 7.5pt !important; color: #777 !important; background: none !important; border: none !important; }
+  .exp-tasks li { font-size: 8pt !important; color: #333 !important; line-height: 1.5 !important; letter-spacing: 0 !important; }
+  .exp-tasks li::before { color: #999 !important; }
+  .tag {
+    font-size: 7pt !important;
+    padding: 2px 5px !important;
+    background: #f0f4fb !important;
+    color: #2a4a7f !important;
+    border: 1px solid #c8d4e8 !important;
+    border-radius: 4px !important;
+    -webkit-text-fill-color: #2a4a7f !important;
+    transform: none !important;
+  }
+  .skills-table {
+    background: #fff !important;
+    border: 1px solid #dde0e8 !important;
+    border-radius: 6px !important;
+    backdrop-filter: none !important;
+    box-shadow: none !important;
+    font-size: 8pt !important;
+    break-inside: avoid !important;
+    table-layout: fixed !important;
+    width: 100% !important;
+  }
+  .skills-table th, .skills-table td {
+    padding: 4px 8px !important;
+    word-break: break-word !important;
+    overflow-wrap: break-word !important;
+    white-space: normal !important;
+  }
+  .skills-table thead th { background: #f0f4fb !important; color: #333 !important; font-size: 7.5pt !important; }
+  .skills-table td { color: #333 !important; }
+  td.domain { font-size: 7.5pt !important; font-weight: 600 !important; color: #333 !important; white-space: normal !important; }
+  td.domain svg { display: none !important; }
+  .bar-wrap { background: #e8ecf4 !important; border-radius: 3px !important; height: 4px !important; }
+  .bar-fill { height: 4px !important; border-radius: 3px !important; }
+  .bar-label { font-size: 7pt !important; color: #555 !important; }
+  .edu-item {
+    background: #fff !important;
+    border: 1px solid #dde0e8 !important;
+    border-radius: 6px !important;
+    padding: 6px 10px !important;
+    backdrop-filter: none !important;
+    box-shadow: none !important;
+    break-inside: avoid !important;
+  }
+  .edu-degree { font-size: 8.5pt !important; color: #111 !important; letter-spacing: 0 !important; }
+  .edu-school { font-size: 7.5pt !important; color: #666 !important; }
+  .edu-year { font-size: 7.5pt !important; color: #888 !important; background: none !important; border: none !important; }
+  .two-col { grid-template-columns: 1fr 1fr !important; }
+  .status-badge, .dot { display: none !important; }
+  body::before, body::after { display: none !important; }
+  h2, h3 { break-after: avoid !important; }
+
+  /* ── Pagination propre — pas de coupure dans les cartes ── */
+  .exp-item,
+  .edu-item,
+  .cert-item,
+  .skill-glass-row {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+  .section {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+  /* Garder le label de section avec son contenu */
+  .section-label {
+    break-after: avoid !important;
+    page-break-after: avoid !important;
+  }
+  /* Éviter une carte seule en bas de page — forcer sur page suivante si peu de place */
+  .exp-item + .exp-item,
+  .edu-item + .edu-item,
+  .cert-item + .cert-item {
+    break-before: auto !important;
+  }
+  /* Titres liés à leur contenu */
+  .exp-title, .edu-degree, .cert-name {
+    break-after: avoid !important;
+    page-break-after: avoid !important;
+  }
+  /* Skills : chaque ligne reste groupée */
+  .skills-table tr {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+  /* Cert/formation deux colonnes : éviter la coupure */
+  .two-col > * {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+}
+
+  /* Pastille statut Teams — En poste */
+  .status-dot-orange{display:inline-block;width:9px;height:9px;border-radius:50%;background:#FF9F0A;flex:0 0 9px;box-shadow:0 0 0 2.5px rgba(255,159,10,0.22);}
+
+  .status-badge{display:inline-flex;align-items:center;gap:0.45rem;padding:0.28rem 0.7rem;border-radius:999px;white-space:nowrap;font-family:var(--font-mono);font-size:0.74rem;line-height:1;color:#FFB340;background:rgba(255,159,10,0.12);border:1px solid rgba(255,159,10,0.30);}
+
+.status-btn{background:rgba(255,159,10,0.10);border:1px solid rgba(255,159,10,0.28);color:#FFB340;cursor:default;}
+.header-actions .status-btn{width:160px;height:42px;min-height:42px;display:inline-flex;align-items:center;justify-content:center;gap:0.45rem;border-radius:var(--radius);font-family:var(--font-mono);font-size:0.75rem;box-sizing:border-box;}
+
+@media print {
+  #main { width:210mm; max-width:210mm; }
+  * { transform:none !important; filter:none !important; backdrop-filter:none !important; -webkit-backdrop-filter:none !important; }
+}
+#main { overflow:visible !important; }
+img { max-width:100%; height:auto; display:block; }
+.exp-item, .edu-item, .cert-item { break-inside:avoid; page-break-inside:avoid; }
+
+@media print {
+  .name, h1.name {
+    background: none !important;
+    background-image: none !important;
+    -webkit-background-clip: border-box !important;
+    background-clip: border-box !important;
+    -webkit-text-fill-color: #111111 !important;
+    color: #111111 !important;
+    text-fill-color: #111111 !important;
+    opacity: 1 !important;
+    text-shadow: none !important;
+    font-weight: 600 !important;
+  }
+}
+body.print-safe-mode .name,
+body.print-safe-mode h1.name {
+  background: none !important;
+  background-image: none !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+  -webkit-text-fill-color: #111111 !important;
+  color: #111111 !important;
+  text-fill-color: #111111 !important;
+  opacity: 1 !important;
+  text-shadow: none !important;
+  font-weight: 600 !important;
+}
+
+body.print-safe-mode .header,
+body.print-safe-mode .header::before,
+body.print-safe-mode .header::after,
+body.print-safe-mode .header *,
+body.print-safe-mode .name,
+body.print-safe-mode .title,
+body.print-safe-mode .contact,
+body.print-safe-mode .contact a,
+body.print-safe-mode .contact-item,
+body.print-safe-mode .status-badge,
+body.print-safe-mode .status-dot-orange {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  filter: none !important;
+  text-shadow: none !important;
+}
+
+body.print-safe-mode .header {
+  background: #ffffff !important;
+  background-image: none !important;
+  border: 1px solid #d9dde5 !important;
+  box-shadow: none !important;
+}
+
+body.print-safe-mode .header::before,
+body.print-safe-mode .header::after {
+  display: none !important;
+  content: none !important;
+  background: none !important;
+}
+
+body.print-safe-mode .name,
+body.print-safe-mode h1.name {
+  background: none !important;
+  background-image: none !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+  -webkit-text-fill-color: #111111 !important;
+  color: #111111 !important;
+  opacity: 1 !important;
+  font-weight: 600 !important;
+}
+
+body.print-safe-mode .title {
+  color: #2b6cb0 !important;
+  -webkit-text-fill-color: #2b6cb0 !important;
+  opacity: 1 !important;
+}
+
+body.print-safe-mode .contact,
+body.print-safe-mode .contact a,
+body.print-safe-mode .contact-item {
+  color: #444444 !important;
+  -webkit-text-fill-color: #444444 !important;
+  opacity: 1 !important;
+}
+
+body.print-safe-mode .status-badge {
+  color: #b45309 !important;
+  -webkit-text-fill-color: #b45309 !important;
+  background: rgba(245, 158, 11, 0.10) !important;
+  border: 1px solid rgba(180, 83, 9, 0.28) !important;
+  box-shadow: none !important;
+}
+
+body.print-safe-mode .status-dot-orange {
+  background: #f59e0b !important;
+  box-shadow: none !important;
+}
+
+.skills-table td.domain svg,
+.skills-table td.domain svg * {
+  stroke: currentColor !important;
+  fill: none !important;
+}
+
+#skill-os td.domain,
+#skill-os td.domain svg,
+#skill-os td.domain svg * { color:var(--muted) !important; stroke:#38bdf8 !important; }
+
+#skill-virt td.domain,
+#skill-virt td.domain svg,
+#skill-virt td.domain svg * { color:var(--muted) !important; stroke:#34d399 !important; }
+
+#skill-net td.domain,
+#skill-net td.domain svg,
+#skill-net td.domain svg * { color:var(--muted) !important; stroke:#a3e635 !important; }
+
+#skill-mgmt td.domain,
+#skill-mgmt td.domain svg,
+#skill-mgmt td.domain svg * { color:var(--muted) !important; stroke:#fb7185 !important; }
+
+#skill-sup td.domain,
+#skill-sup td.domain svg,
+#skill-sup td.domain svg * { color:var(--muted) !important; stroke:#facc15 !important; }
+
+#skill-storage td.domain,
+#skill-storage td.domain svg,
+#skill-storage td.domain svg * { color:var(--muted) !important; stroke:#fb923c !important; }
+
+#skill-deploy td.domain,
+#skill-deploy td.domain svg,
+#skill-deploy td.domain svg * { color:var(--muted) !important; stroke:#f472b6 !important; }
+
+#skill-auto td.domain,
+#skill-auto td.domain svg,
+#skill-auto td.domain svg * { color:var(--muted) !important; stroke:#818cf8 !important; }
+
+.back-to-top{
+  position:fixed;
+  right:18px;
+  bottom:18px;
+  width:46px;
+  height:46px;
+  border-radius:999px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:var(--text);
+  background:var(--glass-bg-heavy);
+  border:1px solid var(--glass-border);
+  box-shadow:var(--glass-shadow);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+  cursor:pointer;
+  z-index:999;
+  opacity:0;
+  visibility:hidden;
+  transform:translateY(10px);
+  transition:opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease, background 0.25s ease;
+}
+.back-to-top.is-visible{
+  opacity:1;
+  visibility:visible;
+  transform:translateY(0);
+}
+.back-to-top:hover{background:var(--surface);}
+.back-to-top svg{width:18px;height:18px;stroke:currentColor;}
+@media (max-width:640px){
+  .back-to-top{right:12px;bottom:12px;width:42px;height:42px;}
+}
+
+</style>
+</head>
+<body>
+<main class="page" id="main">
+<header class="header">
+    <div>
+      <h1 class="name">Nicolas WACGNERE</h1>
+      <p class="title">Ing&eacute;nieur Syst&egrave;mes &amp; R&eacute;seaux</p>
+      <address class="contact" style="font-style:normal">
+        <span class="contact-item"><a href="mailto:nicolas.wacgnere@outlook.fr">nicolas.wacgnere@outlook.fr</a></span>
+        <span class="contact-item">+33 6 73 31 52 97</span>
+        <span class="contact-item">Fegersheim</span>
+        <span class="contact-item"><a href="https://www.linkedin.com/in/nw67000" target="_blank" rel="noopener noreferrer">LinkedIn</a> <span class="status-badge" style="margin-left:4px;"><span class="status-dot-orange" aria-hidden="true"></span>En poste</span></span>
+      </address>
+    </div>
+    <div class="header-actions">
+      <button class="theme-toggle" data-theme-toggle aria-label="Basculer le theme">&#9680; theme</button>
+      <button class="pdf-btn" id="pdfBtn" aria-label="Exporter en PDF">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Exporter PDF
+      </button>
+    </div>
+  </header>
+
+  <section class="section">
+  <h2 class="section-label">positionnement</h2>
+  <p class="summary">
+    Infrastructure hybride &amp; cloud &middot; Incidents critiques &amp; gestion des probl&egrave;mes &middot; ITSM &amp; am&eacute;lioration continue &middot; Proactivit&eacute; &middot; Pilotage technique &amp; mont&eacute;e en comp&eacute;tence
+  </p>
+</section>
+<section class="section" aria-labelledby="summary-label">
+    <h2 class="section-label" id="summary-label">whoami</h2>
+    <p class="summary">10 ans d'exp&eacute;rience dans des environnements IT exigeants, sur des infrastructures hybrides et des contextes de production &agrave; forts enjeux.<br><br>J'interviens sur la gestion d'incidents critiques, la stabilisation des services et la coordination des actions correctives avec les &eacute;quipes techniques.<br><br>Au fil des ann&eacute;es, j'ai d&eacute;velopp&eacute; une approche orient&eacute;e fiabilisation : au-del&agrave; de la r&eacute;solution, je structure les actions pour limiter la r&eacute;currence des incidents, notamment via la documentation, la standardisation et l'automatisation.<br><br>Je m'oriente aujourd'hui vers un premier r&ocirc;le &agrave; responsabilit&eacute;, avec un int&eacute;r&ecirc;t marqu&eacute; pour la coordination des &eacute;quipes, la priorisation des actions et l'am&eacute;lioration continue du run.<br><br>Rigoureux et collaboratif, je privil&eacute;gie des d&eacute;cisions rapides mais structur&eacute;es, au service de la continuit&eacute; et de la qualit&eacute; de service.</p>
+  </section>
+
+  <section id="skills" class="section" aria-labelledby="skills-label">
+    <h2 class="section-label" id="skills-label">stack technique</h2>
+    <table class="skills-table">
+      <thead>
+        <tr><th>Domaine</th><th>Technologies</th><th>Maitrise</th></tr>
+      </thead>
+      <tbody>
+        <tr id="skill-os">
+          <td class="domain"><span style="display:inline-block;vertical-align:middle;margin-right:7px;opacity:0.55;flex-shrink:0;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span>Systemes &amp; OS</td>
+          <td>
+            <span class="tag" style="color:#38bdf8;background:rgba(56,189,248,0.12);border-color:rgba(56,189,248,0.3)">Linux (RHEL &middot; Debian)</span>
+            <span class="tag" style="color:#38bdf8;background:rgba(56,189,248,0.12);border-color:rgba(56,189,248,0.3)">Windows Server</span>
+            <span class="tag" style="color:#38bdf8;background:rgba(56,189,248,0.12);border-color:rgba(56,189,248,0.3)">Active Directory</span>
+            <span class="tag" style="color:#38bdf8;background:rgba(56,189,248,0.12);border-color:rgba(56,189,248,0.3)">Azure AD</span>
+            <span class="tag" style="color:#38bdf8;background:rgba(56,189,248,0.12);border-color:rgba(56,189,248,0.3)">Teams</span>
+            <span class="tag" style="color:#38bdf8;background:rgba(56,189,248,0.12);border-color:rgba(56,189,248,0.3)">Office 365</span>
+          </td>
+          <td class="bar-cell"><span class="bar-label" style="color:#38bdf8">90%</span><div class="bar-wrap"><div class="bar-fill" style="background:#38bdf8" data-width="0.90"></div></div></td>
+        </tr>
+        <tr id="skill-virt">
+          <td class="domain"><span style="display:inline-block;vertical-align:middle;margin-right:7px;opacity:0.55;flex-shrink:0;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10a6 6 0 1 0-11.6 2H6a4 4 0 0 0 0 8h12a4 4 0 0 0 0-8h-.4"/></svg></span>Virtualisation &amp; Cloud</td>
+          <td>
+            <span class="tag" style="color:#34d399;background:rgba(52,211,153,0.12);border-color:rgba(52,211,153,0.3)">VMware vSphere</span>
+            <span class="tag" style="color:#34d399;background:rgba(52,211,153,0.12);border-color:rgba(52,211,153,0.3)">Hyper-V</span>
+            <span class="tag" style="color:#34d399;background:rgba(52,211,153,0.12);border-color:rgba(52,211,153,0.3)">XenServer</span>
+            <span class="tag" style="color:#34d399;background:rgba(52,211,153,0.12);border-color:rgba(52,211,153,0.3)">Proxmox</span>
+            <span class="tag" style="color:#34d399;background:rgba(52,211,153,0.12);border-color:rgba(52,211,153,0.3)">Oracle Cloud</span>
+            <span class="tag" style="color:#34d399;background:rgba(52,211,153,0.12);border-color:rgba(52,211,153,0.3)">AWS</span>
+            <span class="tag" style="color:#34d399;background:rgba(52,211,153,0.12);border-color:rgba(52,211,153,0.3)">Azure</span>
+            <span class="tag" style="color:#34d399;background:rgba(52,211,153,0.12);border-color:rgba(52,211,153,0.3)">vCloud</span>
+          </td>
+          <td class="bar-cell"><span class="bar-label" style="color:#34d399">88%</span><div class="bar-wrap"><div class="bar-fill" style="background:#34d399" data-width="0.88"></div></div></td>
+        </tr>
+        <tr id="skill-net">
+          <td class="domain"><span style="display:inline-block;vertical-align:middle;margin-right:7px;opacity:0.55;flex-shrink:0;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>Reseaux &amp; Securite</td>
+          <td>
+            <span class="tag" style="color:#a3e635;background:rgba(163,230,53,0.12);border-color:rgba(163,230,53,0.3)">CCNA</span>
+            <span class="tag" style="color:#a3e635;background:rgba(163,230,53,0.12);border-color:rgba(163,230,53,0.3)">PFSense</span>
+            <span class="tag" style="color:#a3e635;background:rgba(163,230,53,0.12);border-color:rgba(163,230,53,0.3)">Sophos UTM</span>
+            <span class="tag" style="color:#a3e635;background:rgba(163,230,53,0.12);border-color:rgba(163,230,53,0.3)">VPN</span>
+            <span class="tag" style="color:#a3e635;background:rgba(163,230,53,0.12);border-color:rgba(163,230,53,0.3)">Edge</span>
+            <span class="tag" style="color:#a3e635;background:rgba(163,230,53,0.12);border-color:rgba(163,230,53,0.3)">Eset</span>
+            <span class="tag" style="color:#a3e635;background:rgba(163,230,53,0.12);border-color:rgba(163,230,53,0.3)">Gestion de certificats</span>
+          </td>
+          <td class="bar-cell"><span class="bar-label" style="color:#a3e635">85%</span><div class="bar-wrap"><div class="bar-fill" style="background:#a3e635" data-width="0.85"></div></div></td>
+        </tr>
+        <tr id="skill-mgmt">
+          <td class="domain"><span style="display:inline-block;vertical-align:middle;margin-right:7px;opacity:0.55;flex-shrink:0;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg></span>Management &amp; Process</td>
+          <td>
+            <span class="tag" style="color:#fb7185;background:rgba(251,113,133,0.12);border-color:rgba(251,113,133,0.3)">ITIL V4</span>
+            <span class="tag" style="color:#fb7185;background:rgba(251,113,133,0.12);border-color:rgba(251,113,133,0.3)">Gestion des probl&egrave;mes</span>
+            <span class="tag" style="color:#fb7185;background:rgba(251,113,133,0.12);border-color:rgba(251,113,133,0.3)">GTI/GTR</span>
+            <span class="tag" style="color:#fb7185;background:rgba(251,113,133,0.12);border-color:rgba(251,113,133,0.3)">Processus ITSM</span>
+            <span class="tag" style="color:#fb7185;background:rgba(251,113,133,0.12);border-color:rgba(251,113,133,0.3)">Formations utilisateurs</span>
+            <span class="tag" style="color:#fb7185;background:rgba(251,113,133,0.12);border-color:rgba(251,113,133,0.3)">Documentation</span>
+            <span class="tag" style="color:#fb7185;background:rgba(251,113,133,0.12);border-color:rgba(251,113,133,0.3)">Am&eacute;lioration continue</span>
+            <span class="tag" style="color:#fb7185;background:rgba(251,113,133,0.12);border-color:rgba(251,113,133,0.3)">MCO/MSP</span>
+            <span class="tag" style="color:#fb7185;background:rgba(251,113,133,0.12);border-color:rgba(251,113,133,0.3)">Gestion de crise</span>
+            <span class="tag" style="color:#fb7185;background:rgba(251,113,133,0.12);border-color:rgba(251,113,133,0.3)">PRA/PCA</span>
+            <span class="tag" style="color:#fb7185;background:rgba(251,113,133,0.12);border-color:rgba(251,113,133,0.3)">JIRA</span>
+            <span class="tag" style="color:#fb7185;background:rgba(251,113,133,0.12);border-color:rgba(251,113,133,0.3)">Confluence</span>
+            <span class="tag" style="color:#fb7185;background:rgba(251,113,133,0.12);border-color:rgba(251,113,133,0.3)">R&eacute;daction de process</span>
+          </td>
+          <td class="bar-cell"><span class="bar-label" style="color:#fb7185">82%</span><div class="bar-wrap"><div class="bar-fill" style="background:#fb7185" data-width="0.82"></div></div></td>
+        </tr>
+        <tr id="skill-sup">
+          <td class="domain"><span style="display:inline-block;vertical-align:middle;margin-right:7px;opacity:0.55;flex-shrink:0;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><polyline points="7 16 11 11 14 14 18 8"/></svg></span>Supervision</td>
+          <td>
+            <span class="tag" style="color:#facc15;background:rgba(250,204,21,0.12);border-color:rgba(250,204,21,0.3)">Zabbix</span>
+            <span class="tag" style="color:#facc15;background:rgba(250,204,21,0.12);border-color:rgba(250,204,21,0.3)">PRTG</span>
+            <span class="tag" style="color:#facc15;background:rgba(250,204,21,0.12);border-color:rgba(250,204,21,0.3)">Grafana</span>
+            <span class="tag" style="color:#facc15;background:rgba(250,204,21,0.12);border-color:rgba(250,204,21,0.3)">NtopNG</span>
+            <span class="tag" style="color:#facc15;background:rgba(250,204,21,0.12);border-color:rgba(250,204,21,0.3)">SignalFX</span>
+            <span class="tag" style="color:#facc15;background:rgba(250,204,21,0.12);border-color:rgba(250,204,21,0.3)">Centreon</span>
+            <span class="tag" style="color:#facc15;background:rgba(250,204,21,0.12);border-color:rgba(250,204,21,0.3)">Webmin</span>
+            <span class="tag" style="color:#facc15;background:rgba(250,204,21,0.12);border-color:rgba(250,204,21,0.3)">PagerDuty</span>
+          </td>
+          <td class="bar-cell"><span class="bar-label" style="color:#facc15">80%</span><div class="bar-wrap"><div class="bar-fill" style="background:#facc15" data-width="0.80"></div></div></td>
+        </tr>
+        <tr id="skill-storage">
+          <td class="domain"><span style="display:inline-block;vertical-align:middle;margin-right:7px;opacity:0.55;flex-shrink:0;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg></span>Stockage &amp; Sauvegarde</td>
+          <td>
+            <span class="tag" style="color:#fb923c;background:rgba(251,146,60,0.12);border-color:rgba(251,146,60,0.3)">NAS</span>
+            <span class="tag" style="color:#fb923c;background:rgba(251,146,60,0.12);border-color:rgba(251,146,60,0.3)">Veeam Backup</span>
+            <span class="tag" style="color:#fb923c;background:rgba(251,146,60,0.12);border-color:rgba(251,146,60,0.3)">LVM/RAID</span>
+            <span class="tag" style="color:#fb923c;background:rgba(251,146,60,0.12);border-color:rgba(251,146,60,0.3)">iSCSI</span>
+            <span class="tag" style="color:#fb923c;background:rgba(251,146,60,0.12);border-color:rgba(251,146,60,0.3)">NFS/CIFS</span>
+            <span class="tag" style="color:#fb923c;background:rgba(251,146,60,0.12);border-color:rgba(251,146,60,0.3)">Acronis Backup</span>
+          </td>
+          <td class="bar-cell"><span class="bar-label" style="color:#fb923c">80%</span><div class="bar-wrap"><div class="bar-fill" style="background:#fb923c" data-width="0.80"></div></div></td>
+        </tr>
+        <tr id="skill-deploy">
+          <td class="domain"><span style="display:inline-block;vertical-align:middle;margin-right:7px;opacity:0.55;flex-shrink:0;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></span>Deploiement &amp; Parc</td>
+          <td>
+            <span class="tag" style="color:#f472b6;background:rgba(244,114,182,0.12);border-color:rgba(244,114,182,0.3)">GLPI</span>
+            <span class="tag" style="color:#f472b6;background:rgba(244,114,182,0.12);border-color:rgba(244,114,182,0.3)">Fusion Inventory</span>
+            <span class="tag" style="color:#f472b6;background:rgba(244,114,182,0.12);border-color:rgba(244,114,182,0.3)">MDT/ADK</span>
+            <span class="tag" style="color:#f472b6;background:rgba(244,114,182,0.12);border-color:rgba(244,114,182,0.3)">PDQ Deploy</span>
+            <span class="tag" style="color:#f472b6;background:rgba(244,114,182,0.12);border-color:rgba(244,114,182,0.3)">MDM Apple</span>
+            <span class="tag" style="color:#f472b6;background:rgba(244,114,182,0.12);border-color:rgba(244,114,182,0.3)">WDS</span>
+          </td>
+          <td class="bar-cell"><span class="bar-label" style="color:#f472b6">78%</span><div class="bar-wrap"><div class="bar-fill" style="background:#f472b6" data-width="0.78"></div></div></td>
+        </tr>
+        <tr id="skill-scripting">
+          <td class="domain"><span style="display:inline-block;vertical-align:middle;margin-right:7px;opacity:0.55;flex-shrink:0;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg></span>Automatisation</td>
+          <td>
+            <span class="tag" style="color:#818cf8;background:rgba(129,140,248,0.12);border-color:rgba(129,140,248,0.3)">Bash</span>
+            <span class="tag" style="color:#818cf8;background:rgba(129,140,248,0.12);border-color:rgba(129,140,248,0.3)">Python</span>
+            <span class="tag" style="color:#818cf8;background:rgba(129,140,248,0.12);border-color:rgba(129,140,248,0.3)">Git</span>
+            <span class="tag" style="color:#818cf8;background:rgba(129,140,248,0.12);border-color:rgba(129,140,248,0.3)">Terraform</span>
+            <span class="tag" style="color:#818cf8;background:rgba(129,140,248,0.12);border-color:rgba(129,140,248,0.3)">Ansible</span>
+            <span class="tag" style="color:#818cf8;background:rgba(129,140,248,0.12);border-color:rgba(129,140,248,0.3)">CI/CD</span>
+            <span class="tag" style="color:#818cf8;background:rgba(129,140,248,0.12);border-color:rgba(129,140,248,0.3)">Docker</span>
+          </td>
+          <td class="bar-cell"><span class="bar-label" style="color:#818cf8">70%</span><div class="bar-wrap"><div class="bar-fill" style="background:#818cf8" data-width="0.70"></div></div></td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="section" aria-labelledby="exp-label">
+    <h2 class="section-label" id="exp-label">exp&eacute;riences</h2>
+    <div class="exp-list">
+
+      <article class="exp-item">
+        <div class="exp-header">
+          <h3 class="exp-title">Ing&eacute;nieur Syst&egrave;mes et R&eacute;seaux</h3>
+          <span class="exp-period">2022 &#8212; pr&eacute;sent</span>
+        </div>
+        <p class="exp-company"><span>CLARANET</span> &middot; Paris</p>
+        <ul class="exp-tasks" role="list">
+          <li>MCO des infrastructures dans un environnement MSP multi-clients : gestion des incidents de la qualification &agrave; la r&eacute;solution et au retour d'exp&eacute;rience</li>
+          <li>Administration de serveurs sur Azure et AWS : provisionnement, supervision, s&eacute;curisation et gestion des acc&egrave;s en environnement cloud hybride</li>
+          <li>Utilisation de pipelines CI/CD articul&eacute;s avec Terraform et Git dans un contexte d'infrastructure as code : contribution aux workflows de d&eacute;ploiement automatis&eacute;s, versionning des configurations et suivi des mises en production</li>
+          <li>Pilotage de la gestion des probl&egrave;mes r&eacute;currents : identification des causes racines, plans d'action et suivi des correctifs</li>
+          <li>R&eacute;daction de processus op&eacute;rationnels et documentation sur Confluence ; suivi des tickets via Jira dans une logique d'am&eacute;lioration continue</li>
+        </ul>
+      </article>
+
+      <article class="exp-item">
+        <div class="exp-header">
+          <h3 class="exp-title">Expert Ing&eacute;nierie Syst&egrave;mes et R&eacute;seaux</h3>
+          <span class="exp-period">2018 &#8212; 2022</span>
+        </div>
+        <p class="exp-company"><span>PERINFO</span> &middot; Strasbourg</p>
+        <ul class="exp-tasks" role="list">
+          <li>Ing&eacute;nieur syst&egrave;mes et r&eacute;seaux, en charge de l'infrastructure IT, de la conception des solutions &agrave; leur exploitation quotidienne</li>
+          <li>Conduite d'une migration de l'h&eacute;bergement serveur vers le cloud, sans interruption de service</li>
+          <li>Mise en place d'une supervision proactive couvrant l'ensemble des serveurs, services et &eacute;quipements r&eacute;seau</li>
+          <li>Int&eacute;gration technique d'une nouvelle entit&eacute; distante multi-sites, incluant la reprise du parc et des flux r&eacute;seau</li>
+          <li>Modernisation de la gestion de parc et de la t&eacute;l&eacute;phonie, avec automatisation des inventaires</li>
+        </ul>
+      </article>
+
+      <article class="exp-item">
+        <div class="exp-header">
+          <h3 class="exp-title">Administrateur Syst&egrave;mes et R&eacute;seaux</h3>
+          <span class="exp-period">2016 &#8212; 2018</span>
+        </div>
+        <p class="exp-company"><span>QUONEX</span> &middot; Entzheim</p>
+        <ul class="exp-tasks" role="list">
+          <li>Conduite de la migration de l'infrastructure Windows, de serveurs obsol&egrave;tes vers une plateforme modernis&eacute;e</li>
+          <li>Standardisation et automatisation du d&eacute;ploiement de 250 postes utilisateurs via une image master ma&icirc;tris&eacute;e</li>
+          <li>Administration des serveurs Linux en parall&egrave;le et int&eacute;gration d'une solution de gestion de parc</li>
+          <li>D&eacute;ploiement d'une solution MDM Apple et gestion de la flotte mobile de l'entreprise</li>
+        </ul>
+      </article>
+
+      <article class="exp-item">
+        <div class="exp-header">
+          <h3 class="exp-title">Technicien Support Informatique</h3>
+          <span class="exp-period">2014 &#8212; 2016</span>
+        </div>
+        <p class="exp-company"><span>SPIE</span> &middot; Geispolsheim</p>
+        <ul class="exp-tasks" role="list">
+          <li>Prise en charge du support utilisateurs et r&eacute;solution des incidents de niveau 2 sur le p&eacute;rim&egrave;tre r&eacute;gional</li>
+          <li>Cr&eacute;ation et maintien du master de d&eacute;ploiement Windows pour la r&eacute;gion Est</li>
+          <li>Administration de la flotte mobile et gestion des acc&egrave;s messagerie s&eacute;curis&eacute;s</li>
+        </ul>
+      </article>
+
+    </div>
+  </section>
+
+  <div class="two-col">
+    <section class="section" aria-labelledby="cert-label">
+      <h2 class="section-label" id="cert-label">certifications</h2>
+      <div class="edu-list">
+        <div class="edu-item">
+          <div><div class="edu-degree"><span style="display:inline-block;vertical-align:middle;margin-right:8px;opacity:0.55;flex-shrink:0;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M6 20v-1a6 6 0 0 1 12 0v1"/><path d="M9 11l1.5 5 1.5-3 1.5 3L15 11"/></svg></span>ITIL V4 Foundation</div><div class="edu-school">PeopleCert</div></div>
+          <span class="edu-year">2025</span>
+        </div>
+
+        <div class="edu-item">
+          <div><div class="edu-degree"><span style="display:inline-block;vertical-align:middle;margin-right:8px;opacity:0.55;flex-shrink:0;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></span>Habilitation Electrique B1V</div><div class="edu-school">Quonex</div></div>
+          <span class="edu-year">2017</span>
+        </div>
+        <div class="edu-item">
+          <div><div class="edu-degree"><span style="display:inline-block;vertical-align:middle;margin-right:8px;opacity:0.55;flex-shrink:0;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg></span>CISCO CCNA Routing &amp; Switching</div><div class="edu-school">Cisco</div></div>
+          <span class="edu-year">2014</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="edu-label">
+      <h2 class="section-label" id="edu-label">formations</h2>
+      <div class="edu-list">
+        <div class="edu-item">
+          <div><div class="edu-degree"><span style="display:inline-block;vertical-align:middle;margin-right:8px;opacity:0.55;flex-shrink:0;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span>Expert Ing&eacute;nierie Syst&egrave;mes et R&eacute;seaux</div><div class="edu-school">AFIP Lyon</div></div>
+          <span class="edu-year">2018</span>
+        </div>
+        <div class="edu-item">
+          <div><div class="edu-degree"><span style="display:inline-block;vertical-align:middle;margin-right:8px;opacity:0.55;flex-shrink:0;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-7 10 7-10 7-10-7z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></span>BTS SIO &#8211; SISR</div><div class="edu-school">CCI Strasbourg</div></div>
+          <span class="edu-year">2016</span>
+        </div>
+        <div class="edu-item">
+          <div><div class="edu-degree"><span style="display:inline-block;vertical-align:middle;margin-right:8px;opacity:0.55;flex-shrink:0;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></span>Technicien Assistance Informatique</div><div class="edu-school">AS Formation Colmar</div></div>
+          <span class="edu-year">2014</span>
+        </div>
+
+      </div>
+    </section>
+  </div>
+</main>
+<button class="back-to-top" id="backToTop" aria-label="Remonter en haut de la page">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M12 19V5"></path>
+    <path d="M5 12l7-7 7 7"></path>
+  </svg>
+</button>
+
+<script>
+(function(){
+  /* ---- Back to top ---- */
+  var btn = document.getElementById('backToTop');
+  if(btn) {
+    var toggleBtn = function() {
+      if(window.scrollY > 240){
+        btn.classList.add('is-visible');
+      } else {
+        btn.classList.remove('is-visible');
+      }
+    };
+    window.addEventListener('scroll', toggleBtn, { passive:true });
+    toggleBtn();
+    btn.addEventListener('click', function() {
+      window.scrollTo({ top:0, behavior:'smooth' });
+    });
+  }
+
+  /* ---- Theme toggle ---- */
+  var htmlEl=document.documentElement;
+  var themeBtn=document.querySelector('[data-theme-toggle]');
+  var preferDark=matchMedia('(prefers-color-scheme:dark)').matches;
+  var cur=preferDark?'dark':'light';
+  htmlEl.setAttribute('data-theme',cur);
+  if(themeBtn){
+    themeBtn.addEventListener('click',function(){
+      cur=cur==='dark'?'light':'dark';
+      htmlEl.setAttribute('data-theme',cur);
+    });
+  }
+
+  /* ---- PDF export via html2pdf ---- */
+  var pdfBtn=document.getElementById('pdfBtn');
+  if(pdfBtn){
+    pdfBtn.addEventListener("click", async function() {
+      pdfBtn.disabled = true;
+      pdfBtn.innerHTML = "G&eacute;n&eacute;ration...";
+
+      var element = document.getElementById("main");
+      var html = document.documentElement;
+
+      var prevTheme = html.getAttribute("data-theme");
+      document.body.classList.add("print-safe-mode");
+      html.setAttribute("data-theme", "light");
+
+      await new Promise(function(r) { setTimeout(r, 500); });
+
+      var opt = {
+        margin: [8, 8, 8, 8],
+        filename: "CV_Nicolas_WACGNERE.pdf",
+        image: { type: "jpeg", quality: 1 },
+        html2canvas: {
+          scale: 3,
+          useCORS: true,
+          allowTaint: true,
+          backgroundColor: "#ffffff",
+          scrollY: 0,
+          windowWidth: document.body.scrollWidth
+        },
+        jsPDF: {
+          unit: "mm",
+          format: "a4",
+          orientation: "portrait"
+        }
+      };
+
+      try {
+        if (typeof html2pdf === "undefined") {
+          throw new Error("html2pdf introuvable");
+        }
+        await html2pdf().set(opt).from(element).save();
+      } catch (e) {
+        console.error(e);
+        document.body.classList.remove("print-safe-mode");
+        alert("Erreur PDF : biblioth&egrave;que html2pdf non charg&eacute;e ou export impossible.");
+      }
+
+      document.body.classList.remove("print-safe-mode");
+      html.setAttribute("data-theme", prevTheme || "dark");
+      pdfBtn.disabled = false;
+      pdfBtn.innerHTML = "Exporter PDF";
+    });
+  }
+
+  /* ---- Scroll reveal ---- */
+  var observer = new IntersectionObserver(function(entries) {
+    entries.forEach(function(e) { if(e.isIntersecting){ e.target.classList.add('visible'); observer.unobserve(e.target); }});
+  }, {threshold:0.07});
+  document.querySelectorAll('.reveal').forEach(function(el) { observer.observe(el); });
+
+  /* ---- Bar animation on scroll ---- */
+  var bars = document.querySelectorAll('.bar-fill');
+  var barObserver = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting) {
+        var bar = entry.target;
+        var width = parseFloat(bar.getAttribute('data-width') || '0');
+        requestAnimationFrame(function() {
+          bar.style.width = Math.max(width * 100, 8) + '%';
+        });
+        barObserver.unobserve(bar);
+      }
+    });
+  }, { threshold: 0.2 });
+  bars.forEach(function(bar) { barObserver.observe(bar); });
+})();
+</script>
+
+<script>
+/* ---- 3D Tilt on tags ---- */
+(function(){
+  function applyTilt(el, e) {
+    var r = el.getBoundingClientRect();
+    var x = e.clientX - r.left;
+    var y = e.clientY - r.top;
+    var cx = r.width / 2;
+    var cy = r.height / 2;
+    var dx = (x - cx) / cx;
+    var dy = (y - cy) / cy;
+    var ry =  dx * 18;
+    var rx = -dy * 18;
+    el.style.transform = 'perspective(400px) rotateX('+rx+'deg) rotateY('+ry+'deg) scale(1.18) translateZ(12px)';
+  }
+  function resetTilt(el) {
+    el.style.transform = '';
+  }
+  function bindTilt(selector) {
+    document.querySelectorAll(selector).forEach(function(el){
+      el.addEventListener('mousemove', function(e){ applyTilt(el, e); });
+      el.addEventListener('mouseleave', function(){ resetTilt(el); });
+    });
+  }
+  bindTilt('.tag');
+})();
+</script>
+
+</body>
+</html>
